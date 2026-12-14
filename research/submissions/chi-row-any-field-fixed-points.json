@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Chi row fixed points over an arbitrary field, with collision witness in characteristic not 2",
+  "claim": "For one Keccak chi row y_i = x_i + (1 - x_{i+1}) * x_{i+2} over an arbitrary field, the only fixed rows are the constant 0 and constant 1 rows. The constant 2 row maps to the zero row, so chi is not injective in any characteristic other than 2, contrasting the bijective GF(2) case.",
+  "novelty": "Existing credited/open chi-row work covers GF(2) fixed points, GF(4) fiber census and prime-field fixed points. This bundle proves the classification over an arbitrary field in one algebraic argument and adds the explicit constant-2 collision witness for characteristic not 2, which the prior-art search did not find claimed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/394",
+      "relationship": "Prior chi-row fixed-point work over GF(2); this result generalizes the fixed-row classification to an arbitrary field."
+    }
+  ],
+  "research_direction": "Keccak chi layer algebra: exact fixed-point and injectivity frontier of a single chi row across fields and characteristics.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched open keccak-proving PR titles (451 open at check time) and GitHub issues for any-field/every-field/prime-field chi fixed points; found GF(2), GF(4) and prime-field variants but no arbitrary-field classification with the characteristic-not-2 collision witness. The proof is elementary algebra derived directly from the chi row equations."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/chi-row-any-field-fixed-points.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/chi-row-any-field-fixed-points.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc03d99c930b8bFFe82B48F38cC59913548165813",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the arbitrary-field fixed-row classification and collision witness, wrote the Lean 4.36 proof, and verified it locally against the pinned Mathlib before running the official checker."
+  },
+  "limitations": "Single chi row only; this does not bound the full 24-round Keccak-f[1600] circuit, prove anything about theta/rho/pi/iota composition, or give an AND-gate lower bound. It is a small exact algebraic step about the chi layer."
+}
